@@ -35,16 +35,16 @@ const ThemeToggle: React.FC = () => {
 
   useEffect(() => {
     if (open && buttonRef.current) {
-      const r = buttonRef.current.getBoundingClientRect()
-      setCoords({ top: r.bottom, left: r.right, width: r.width, height: r.height })
+      const rect = buttonRef.current.getBoundingClientRect()
+      setCoords({ top: rect.bottom, left: rect.right, width: rect.width, height: rect.height })
     }
   }, [open])
 
   useEffect(() => {
     const onResize = () => {
       if (open && buttonRef.current) {
-        const r = buttonRef.current.getBoundingClientRect()
-        setCoords({ top: r.bottom, left: r.right, width: r.width, height: r.height })
+        const rect = buttonRef.current.getBoundingClientRect()
+        setCoords({ top: rect.bottom, left: rect.right, width: rect.width, height: rect.height })
       }
     }
     window.addEventListener('resize', onResize)

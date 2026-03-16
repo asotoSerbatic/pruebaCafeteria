@@ -7,8 +7,8 @@ const THEME_KEY = 'theme-preference'
 export function useTheme() {
   const [theme, setThemeState] = useState<Theme>(() => {
     try {
-      const stored = localStorage.getItem(THEME_KEY)
-      if (stored === 'light' || stored === 'dark') return stored
+      const storedTheme = localStorage.getItem(THEME_KEY)
+      if (storedTheme === 'light' || storedTheme === 'dark') return storedTheme
     } catch (e) {
       /* ignore */
     }
@@ -28,9 +28,9 @@ export function useTheme() {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     const handler = (e: MediaQueryListEvent | MediaQueryList) => {
       try {
-        const stored = localStorage.getItem(THEME_KEY)
+        const storedNow = localStorage.getItem(THEME_KEY)
         // Only follow system if user hasn't explicitly chosen a theme
-        if (stored !== 'light' && stored !== 'dark') {
+        if (storedNow !== 'light' && storedNow !== 'dark') {
           const matches = 'matches' in e ? e.matches : (media.matches ?? false)
           setThemeState(matches ? 'dark' : 'light')
         }
@@ -73,8 +73,8 @@ export function useTheme() {
 
   const isAuto = (() => {
     try {
-      const stored = localStorage.getItem(THEME_KEY)
-      return !(stored === 'light' || stored === 'dark')
+      const prefStored = localStorage.getItem(THEME_KEY)
+      return !(prefStored === 'light' || prefStored === 'dark')
     } catch (e) {
       return true
     }

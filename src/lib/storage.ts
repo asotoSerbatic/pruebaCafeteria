@@ -14,9 +14,9 @@ const defaultProducts: Product[] = [
 
 export function loadCatalog(): Product[] {
   try {
-    const raw = localStorage.getItem(CATALOG_KEY)
-    if (!raw) return defaultProducts
-    return JSON.parse(raw) as Product[]
+    const rawCatalog = localStorage.getItem(CATALOG_KEY)
+    if (!rawCatalog) return defaultProducts
+    return JSON.parse(rawCatalog) as Product[]
   } catch (e) {
     console.error('Failed to load catalog', e)
     return defaultProducts
@@ -36,9 +36,9 @@ import type { Order } from '../types'
 
 export function loadOrders(): Order[] {
   try {
-    const raw = localStorage.getItem(ORDERS_KEY)
-    if (!raw) return []
-    return JSON.parse(raw) as Order[]
+    const rawOrders = localStorage.getItem(ORDERS_KEY)
+    if (!rawOrders) return []
+    return JSON.parse(rawOrders) as Order[]
   } catch (e) {
     console.error('Failed to load orders', e)
     return []
