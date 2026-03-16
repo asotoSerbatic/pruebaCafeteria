@@ -105,27 +105,7 @@ export const OrderBuilder: React.FC = () => {
           </div>
         </div>
 
-        <div>
-          <h3>Items</h3>
-          <ul className="space-y-2">
-            {draftItems.map((it) => (
-              <li key={it.id} className="p-2 border rounded flex justify-between">
-                <div>
-                  <div className="font-semibold">{it.quantity}x {it.name}</div>
-                  <div className="text-xs">{it.milk ? `Leche: ${it.milk}` : ''} {it.caffeine ? ` • ${it.caffeine}` : ''} {it.ice ? ' • con hielo' : ''}</div>
-                </div>
-                <div>
-                  <Button onClick={() => removeItem(it.id)}>Eliminar</Button>
-                </div>
-              </li>
-            ))}
-          </ul>
 
-          <div className="mt-4 flex gap-2">
-            <Button onClick={() => checkout('A4')} disabled={draftItems.length === 0} className="px-3 py-2 text-sm rounded-md bg-muted/10 border border-border text-muted-foreground">Generar PDF A4</Button>
-            <Button onClick={() => checkout('ticket')} disabled={draftItems.length === 0} className="px-3 py-2 text-sm rounded-md bg-muted/10 border border-border text-muted-foreground">Generar PDF ticket</Button>
-          </div>
-        </div>
       </div>
     </div>
   )

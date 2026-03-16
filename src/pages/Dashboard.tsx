@@ -4,6 +4,7 @@ import ProductList from '../components/ProductList'
 import { OrderBuilder } from '../components/OrderBuilder'
 import { OrdersList } from '../components/molecules/OrdersList'
 import Card from '../components/ui/Card'
+import CurrentOrder from '../components/molecules/CurrentOrder'
 
 export const Dashboard: React.FC = () => {
   return (
@@ -39,7 +40,7 @@ export const Dashboard: React.FC = () => {
         <div id="current-order">
           <Card>
             <h2 className="font-semibold text-sm mb-2 uppercase">Comanda actual</h2>
-            <p className="text-sm text-muted-foreground">Aquí se muestran los items añadidos en la comanda actual.</p>
+            <CurrentOrder />
           </Card>
         </div>
 

@@ -62,18 +62,18 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
         </Select>
       </div>
 
-      <div className="flex gap-2 items-center">
-        <label title="¿Esta bebida puede llevar opción de tipo de leche?">
+      <div className="flex gap-6 items-start">
+        <label title="¿Esta bebida puede llevar opción de tipo de leche?" className="flex flex-col items-center text-sm">
           <Checkbox checked={hasMilk} onChange={(e) => setHasMilk(e.target.checked)} />
-          Tiene opción leche
+          <span className="mt-2 text-sm text-center">Tiene opción<br/>leche</span>
         </label>
-        <label title="¿Esta bebida puede elegirse descafeinada?">
+        <label title="¿Esta bebida puede elegirse descafeinada?" className="flex flex-col items-center text-sm">
           <Checkbox checked={hasCaffeineOption} onChange={(e) => setHasCaffeineOption(e.target.checked)} />
-          Opción cafeína
+          <span className="mt-2 text-sm text-center">Opción<br/>cafeína</span>
         </label>
-        <label title="¿Puede pedirse con hielo?">
+        <label title="¿Puede pedirse con hielo?" className="flex flex-col items-center text-sm">
           <Checkbox checked={canHaveIce} onChange={(e) => setCanHaveIce(e.target.checked)} />
-          Permite hielo
+          <span className="mt-2 text-sm text-center">Permite<br/>hielo</span>
         </label>
       </div>
 
