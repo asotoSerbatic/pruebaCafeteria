@@ -38,7 +38,7 @@ export const Dashboard: React.FC = () => {
         </div>
 
         <div id="current-order">
-          <Card>
+          <Card className="relative z-20">
             <h2 className="font-semibold text-sm mb-2 uppercase">Comanda actual</h2>
             <CurrentOrder />
           </Card>
