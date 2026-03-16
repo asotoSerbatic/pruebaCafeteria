@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react'
-import React, { useMemo, useState } from 'react'
 import { useCatalog } from '../state/catalogContext'
 import ProductItem from './molecules/ProductItem'
 import Card from './ui/Card'
