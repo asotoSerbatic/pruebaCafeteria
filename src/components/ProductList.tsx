@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useCatalog } from '../state/catalogContext'
 import ProductItem from './molecules/ProductItem'
 import Card from './ui/Card'
@@ -11,7 +12,6 @@ import { Input } from './atomic/Input'
 import { Checkbox } from './atomic/Checkbox'
 import { ProductForm } from './ProductForm'
 import { useToast } from '../state/toastContext'
-import { useCatalog } from '../state/catalogContext'
 const ProductList: React.FC = () => {
   const { products, removeProduct } = useCatalog()
   const { addDraftItem } = useOrders()
