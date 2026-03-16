@@ -1,0 +1,85 @@
+import React, { useEffect, useState } from 'react'
+import { Product } from '../types'
+import { useCatalog } from '../state/catalogContext'
+import { Input } from './atomic/Input'
+import { Select } from './atomic/Select'
+import { Checkbox } from './atomic/Checkbox'
+import { Button } from './atomic/Button'
+
+type Props = { existing?: Product; onDone?: () => void }
+
+export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
+  const { addProduct, updateProduct } = useCatalog()
+  const [name, setName] = useState(existing?.name ?? '')
+  const [category, setCategory] = useState<Product['category']>(existing?.category ?? 'bebida')
+  const [hasMilk, setHasMilk] = useState(!!existing?.hasMilk)
+  const [hasCaffeineOption, setHasCaffeineOption] = useState(!!existing?.hasCaffeineOption)
+  const [canHaveIce, setCanHaveIce] = useState(!!existing?.canHaveIce)
+
+  useEffect(() => {
+    if (existing) {
+      setName(existing.name)
+      setCategory(existing.category)
+      setHasMilk(!!existing.hasMilk)
+      setHasCaffeineOption(!!existing.hasCaffeineOption)
+      setCanHaveIce(!!existing.canHaveIce)
+    }
+  }, [existing])
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    const payload: Omit<Product, 'id'> = {
+      name: name.trim() || 'Sin nombre',
+      category,
+      hasMilk,
+      hasCaffeineOption,
+      canHaveIce,
+    }
+    if (existing) {
+      updateProduct(existing.id, payload)
+    } else {
+      addProduct(payload)
+      setName('')
+      setHasMilk(false)
+      setHasCaffeineOption(false)
+      setCanHaveIce(false)
+    }
+    onDone?.()
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="p-2 border rounded space-y-2">
+      <div>
+        <label htmlFor="product-name" className="block text-sm">Nombre</label>
+        <Input id="product-name" value={name} onChange={(e) => setName(e.target.value)} className="w-full" />
+      </div>
+
+      <div>
+        <label htmlFor="product-category" className="block text-sm">Categoría</label>
+        <Select id="product-category" value={category} onChange={(e) => setCategory(e.target.value as any)}>
+          <option value="bebida">Bebida</option>
+          <option value="comida">Comida</option>
+        </Select>
+      </div>
+
+      <div className="flex gap-2 items-center">
+        <label title="¿Esta bebida puede llevar opción de tipo de leche?">
+          <Checkbox checked={hasMilk} onChange={(e) => setHasMilk(e.target.checked)} />
+          Tiene opción leche
+        </label>
+        <label title="¿Esta bebida puede elegirse descafeinada?">
+          <Checkbox checked={hasCaffeineOption} onChange={(e) => setHasCaffeineOption(e.target.checked)} />
+          Opción cafeína
+        </label>
+        <label title="¿Puede pedirse con hielo?">
+          <Checkbox checked={canHaveIce} onChange={(e) => setCanHaveIce(e.target.checked)} />
+          Permite hielo
+        </label>
+      </div>
+
+      <div>
+        <Button type="submit">{existing ? 'Guardar' : 'Añadir producto'}</Button>
+      </div>
+    </form>
+  )
+}
