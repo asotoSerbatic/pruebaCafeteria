@@ -136,6 +136,13 @@
     @apply bg-card text-card-foreground border border-border rounded-lg p-4 shadow-md backdrop-blur-sm bg-opacity-30;
   }
 
+  /* Modal card (less transparent for readability) */
+  .modal-card {
+    @apply bg-card/95 text-card-foreground border border-border rounded-lg p-6 shadow-2xl;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
   /* Nav pill */
   .nav-pill {
     @apply px-3 py-1 rounded-full text-sm transition-colors;
@@ -155,10 +162,7 @@
   header,
   .site-header,
   .app-header {
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--sidebar-border);
+    @apply bg-[linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))] backdrop-blur-sm border-b border-sidebar-border;
   }
 
   /* Product table (legacy) */
@@ -170,3 +174,4 @@
     @apply px-3 py-3 border-t border-border;
   }
 }
+
