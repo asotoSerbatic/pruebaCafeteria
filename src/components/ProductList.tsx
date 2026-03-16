@@ -12,7 +12,7 @@ import { Checkbox } from './atomic/Checkbox'
 import { ProductForm } from './ProductForm'
 import { useToast } from '../state/toastContext'
 import { useCatalog } from '../state/catalogContext'
-export const ProductList: React.FC = () => {
+const ProductList: React.FC = () => {
   const { products, removeProduct } = useCatalog()
   const { addDraftItem } = useOrders()
   const { showToast } = useToast()
@@ -165,3 +165,4 @@ export const ProductList: React.FC = () => {
 }
 
 export default ProductList
+export { ProductList }
