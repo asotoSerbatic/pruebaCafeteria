@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useOrders } from '../../state/ordersContext'
 import { Button } from '../atomic/Button'
+import Modal from '../ui/Modal'
 import { generateOrderPdf } from '../../lib/pdf'
 
 const OrderItemRow: React.FC<{ it: any; onRemove: (id: string) => void; onUpdateQty: (id: string, qty: number) => void }> = ({ it, onRemove, onUpdateQty }) => {
