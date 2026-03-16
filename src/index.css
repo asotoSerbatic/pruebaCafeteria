@@ -119,11 +119,32 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
+
   body {
     @apply bg-background text-foreground;
-    }
+  }
+
   html {
     @apply font-sans;
-    }
+  }
+
+  /* Glass card utility */
+  .glass-card {
+    @apply bg-card text-card-foreground border border-border rounded-lg p-4 shadow-md backdrop-blur-sm bg-opacity-30;
+  }
+
+  /* Nav pill */
+  .nav-pill {
+    @apply px-3 py-1 rounded-full text-sm transition-colors;
+  }
+
+  /* Product table */
+  .product-table thead tr th {
+    @apply text-sm text-muted-foreground text-left px-3 py-2;
+  }
+
+  .product-table tbody tr td {
+    @apply px-3 py-3 border-t border-border;
+  }
 }

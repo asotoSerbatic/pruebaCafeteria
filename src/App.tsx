@@ -5,6 +5,7 @@ import { OrdersProvider } from './state/ordersContext'
 import { CatalogPage } from './pages/Catalog'
 import { OrdersPage } from './pages/Orders'
 import ThemeToggle from './components/ThemeToggle'
+import Header from './components/ui/Header'
 
 function App() {
   const [view, setView] = useState<'catalog' | 'orders'>('catalog')
@@ -12,13 +13,10 @@ function App() {
   return (
     <CatalogProvider>
       <OrdersProvider>
-        <div className="app-root">
-          <header className="p-4 border-b flex gap-4">
-            <button onClick={() => setView('catalog')} className={view === 'catalog' ? 'font-bold' : ''}>Catálogo</button>
-            <button onClick={() => setView('orders')} className={view === 'orders' ? 'font-bold' : ''}>Comandas</button>
-          </header>
+        <div className="app-root min-h-screen bg-background text-foreground">
+          <Header view={view} setView={setView} />
 
-          <main>
+          <main className="p-4 max-w-7xl mx-auto">
             {view === 'catalog' && <CatalogPage />}
             {view === 'orders' && <OrdersPage />}
           </main>

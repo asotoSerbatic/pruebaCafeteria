@@ -1,22 +1,27 @@
 import React from 'react'
 import { Product } from '../../types'
-import { Button } from '../atomic/Button'
+import Badge from '../ui/Badge'
 
-export const ProductItem: React.FC<{
+const ProductItem: React.FC<{
   product: Product
   onEdit: (id: string) => void
   onDelete: (id: string) => void
 }> = ({ product, onEdit, onDelete }) => {
   return (
-    <li className="p-2 border rounded flex justify-between items-center">
-      <div>
-        <div className="font-semibold">{product.name}</div>
-        <div className="text-xs">{product.category} {product.hasMilk ? '· leche' : ''} {product.hasCaffeineOption ? '· cafeína' : ''} {product.canHaveIce ? '· hielo' : ''}</div>
-      </div>
-      <div className="flex gap-2">
-        <Button onClick={() => onEdit(product.id)}>Editar</Button>
-        <Button onClick={() => onDelete(product.id)}>Eliminar</Button>
-      </div>
-    </li>
+    <tr className="bg-card">
+      <td className="px-3 py-3">{product.name}</td>
+      <td className="px-3 py-3">{product.category}</td>
+      <td className="px-3 py-3">
+        {product.hasCaffeineOption && <Badge>Cafeína</Badge>}
+        {product.hasMilk && <Badge className="ml-2">Leche</Badge>}
+        {product.canHaveIce && <Badge className="ml-2">Hielo</Badge>}
+      </td>
+      <td className="px-3 py-3 text-right">
+        <button onClick={() => onEdit(product.id)} className="mr-2 text-sm px-2 py-1 rounded-md hover:bg-muted/10">Editar</button>
+        <button onClick={() => onDelete(product.id)} className="text-sm px-2 py-1 rounded-md text-destructive hover:bg-destructive/10">Eliminar</button>
+      </td>
+    </tr>
   )
 }
+
+export default ProductItem
