@@ -17,18 +17,20 @@ function App() {
   }
 
   return (
-    <CatalogProvider>
-      <OrdersProvider>
-        <div className="app-root min-h-screen bg-background text-foreground">
-          <Header view={view} setView={(v) => scrollTo(v)} />
+    <ToastProvider>
+      <CatalogProvider>
+        <OrdersProvider>
+          <div className="app-root min-h-screen bg-background text-foreground">
+            <Header view={view} setView={(v) => scrollTo(v)} />
 
-          <main className="p-4 max-w-7xl mx-auto">
-            <Dashboard />
-          </main>
+            <main className="p-4 max-w-7xl mx-auto">
+              <Dashboard />
+            </main>
 
-        </div>
-      </OrdersProvider>
-    </CatalogProvider>
+          </div>
+        </OrdersProvider>
+      </CatalogProvider>
+    </ToastProvider>
   )
 }
 
