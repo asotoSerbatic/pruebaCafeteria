@@ -130,3 +130,5 @@ export const ProductList: React.FC = () => {
     </Card>
   )
 }
+
+export default ProductList
