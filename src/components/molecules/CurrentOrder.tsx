@@ -44,8 +44,8 @@ const CurrentOrder: React.FC = () => {
           ))}
 
           <div className="flex gap-2">
-            <Button onClick={() => checkout('A4')} className="px-4 py-2 text-sm bg-muted/10 border border-border text-muted-foreground">Generar PDF A4</Button>
-            <Button onClick={() => checkout('ticket')} className="px-4 py-2 text-sm bg-muted/10 border border-border text-muted-foreground">Generar PDF ticket</Button>
+            <Button onClick={() => checkout('A4')} className="pdf-button">Generar PDF A4</Button>
+            <Button onClick={() => checkout('ticket')} className="pdf-button">Generar PDF ticket</Button>
           </div>
         </div>
       )}

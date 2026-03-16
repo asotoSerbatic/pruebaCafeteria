@@ -138,9 +138,34 @@
 
   /* Modal card (less transparent for readability) */
   .modal-card {
-    @apply bg-card/95 text-card-foreground border border-border rounded-lg p-6 shadow-2xl;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    /* Use a mostly-opaque background to improve contrast over the page */
+    background-color: rgba(12,15,18,0.98);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1.25rem; /* 20px */
+    box-shadow: 0 20px 40px rgba(2,6,23,0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* PDF / outline button used in Comanda actual */
+  .pdf-button {
+    background-color: rgba(255,255,255,0.02) !important;
+    color: var(--foreground) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+  .pdf-button:hover {
+    background-color: rgba(255,255,255,0.05) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* ensure small PDF buttons show readable text when disabled/hovered */
+  .pdf-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   /* Nav pill */
