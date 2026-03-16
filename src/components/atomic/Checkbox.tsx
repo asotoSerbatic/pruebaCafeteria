@@ -7,8 +7,8 @@ export const Checkbox: React.FC<Props> = ({ className, ...props }) => {
   return (
     <span className={["inline-flex items-center", className].filter(Boolean).join(' ')}>
       <input {...props} type="checkbox" className="sr-only peer" />
-      <span className="h-5 w-5 rounded-md border border-border bg-card flex items-center justify-center transition-colors peer-checked:bg-primary peer-checked:border-primary peer-focus:ring-2 peer-focus:ring-ring">
-        <Check className="w-3 h-3 text-primary-foreground opacity-0 peer-checked:opacity-100" />
+      <span className="h-7 w-7 rounded-lg border-2 border-border bg-transparent flex items-center justify-center transition-colors peer-checked:bg-accent peer-checked:border-accent peer-focus-visible:ring-2 peer-focus-visible:ring-ring shadow-sm">
+        <Check className="w-4 h-4 text-accent-foreground opacity-0 peer-checked:opacity-100" />
       </span>
     </span>
   )
