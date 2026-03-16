@@ -9,9 +9,9 @@ type Props = {
 
 const ModalContent: React.FC<Props> = ({ onClose, children }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative z-20 w-full max-w-md p-4">
+    <div className="fixed inset-0 z-60 flex items-center justify-center">
+      <div className="absolute inset-0 bg-black/95" onClick={onClose} />
+      <div className="relative z-80 w-full max-w-md p-4">
         <div className="modal-card">{children}</div>
       </div>
     </div>

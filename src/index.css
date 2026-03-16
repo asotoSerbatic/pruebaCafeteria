@@ -138,16 +138,27 @@
 
   /* Modal card (less transparent for readability) */
   .modal-card {
-    /* Use a mostly-opaque background to improve contrast over the page */
-    background-color: rgba(12,15,18,0.98);
-    color: var(--card-foreground);
-    border: 1px solid var(--border);
+    /* Strong opaque card to fully obscure the page behind it */
+    background-color: #071018; /* solid dark */
+    color: var(--foreground);
+    border: 1px solid rgba(255,255,255,0.04);
     border-radius: 0.5rem;
     padding: 1.25rem; /* 20px */
-    box-shadow: 0 20px 40px rgba(2,6,23,0.6);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 30px 60px rgba(2,6,23,0.8);
+    -webkit-backdrop-filter: none;
   }
+
+  /* Inputs/selects inside modal should be solid to avoid bleeding background */
+  .modal-card input,
+  .modal-card select,
+  .modal-card textarea {
+    background-color: rgba(255,255,255,0.03) !important;
+    border: 1px solid rgba(255,255,255,0.04) !important;
+    color: var(--card-foreground) !important;
+  }
+
+  .modal-card label { color: var(--card-foreground); }
+
 
   /* PDF / outline button used in Comanda actual */
   .pdf-button {
