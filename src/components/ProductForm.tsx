@@ -5,11 +5,13 @@ import { Input } from './atomic/Input'
 import { Select } from './atomic/Select'
 import { Checkbox } from './atomic/Checkbox'
 import { Button } from './atomic/Button'
+import { useToast } from '../state/toastContext'
 
 type Props = { existing?: Product; onDone?: () => void }
 
 export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
-  const { addProduct, updateProduct } = useCatalog()
+  const { addProduct, updateProduct, removeProduct } = useCatalog()
+  const { showToast } = useToast()
   const [name, setName] = useState(existing?.name ?? '')
   const [category, setCategory] = useState<Product['category']>(existing?.category ?? 'bebida')
   const [hasMilk, setHasMilk] = useState(!!existing?.hasMilk)
@@ -37,13 +39,22 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
     }
     if (existing) {
       updateProduct(existing.id, payload)
+      showToast && showToast('Producto actualizado')
     } else {
       addProduct(payload)
+      showToast && showToast('Producto añadido')
       setName('')
       setHasMilk(false)
       setHasCaffeineOption(false)
       setCanHaveIce(false)
     }
+    onDone?.()
+  }
+
+  function onDelete() {
+    if (!existing) return
+    removeProduct(existing.id)
+    showToast && showToast('Producto eliminado')
     onDone?.()
   }
 
@@ -82,10 +93,6 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
           <Button type="button" onClick={onDelete} className="bg-destructive text-destructive-foreground">Eliminar</Button>
         )}
 
-        <Button type="submit">{existing ? 'Guardar' : 'Añadir producto'}</Button>
-      </div>
-
-      <div>
         <Button type="submit">{existing ? 'Guardar' : 'Añadir producto'}</Button>
       </div>
     </form>
