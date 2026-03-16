@@ -35,6 +35,7 @@ const CurrentOrder: React.FC = () => {
                   {it.milk && <div>Leche: {it.milk}</div>}
                   {it.caffeine && <div>Cafeína: {it.caffeine}</div>}
                   {it.ice && <div>Con hielo</div>}
+                  {it.temperature && <div>Temperatura: {it.temperature}</div>}
                 </div>
               </div>
               <div>

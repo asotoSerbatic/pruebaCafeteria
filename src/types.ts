@@ -22,6 +22,8 @@ export type OrderItem = {
   milk?: MilkOption
   caffeine?: CaffeineOption
   ice?: boolean
+  // For comida items, temperature preference
+  temperature?: 'caliente' | 'frio'
 }
 
 export type Order = {

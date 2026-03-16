@@ -77,6 +77,14 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
         </label>
       </div>
 
+      <div className="flex gap-2">
+        {existing && (
+          <Button type="button" onClick={onDelete} className="bg-destructive text-destructive-foreground">Eliminar</Button>
+        )}
+
+        <Button type="submit">{existing ? 'Guardar' : 'Añadir producto'}</Button>
+      </div>
+
       <div>
         <Button type="submit">{existing ? 'Guardar' : 'Añadir producto'}</Button>
       </div>

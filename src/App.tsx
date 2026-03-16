@@ -4,6 +4,7 @@ import { CatalogProvider } from './state/catalogContext'
 import { OrdersProvider } from './state/ordersContext'
 import Dashboard from './pages/Dashboard'
 import Header from './components/ui/Header'
+import { ToastProvider } from './state/toastContext'
 
 function App() {
   const [view, setView] = useState<'catalog' | 'orders'>('catalog')

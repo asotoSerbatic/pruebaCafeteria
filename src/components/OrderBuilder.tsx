@@ -71,33 +71,45 @@ export const OrderBuilder: React.FC = () => {
             <Input id="order-qty" type="number" min={1} value={qty} onChange={(e) => setQty(Number(e.target.value) || 1)} />
           </div>
 
-          {selected?.hasMilk && (
+          {selected?.category === 'comida' ? (
             <div className="mt-2">
-              <label>Leche</label>
-              <Select value={milk} onChange={(e) => setMilk(e.target.value as MilkOption)}>
-                <option value="normal">Normal</option>
-                <option value="sin-lactosa">Sin lactosa</option>
-                <option value="vegetal">Vegetal</option>
+              <label>Temperatura</label>
+              <Select value={temperature} onChange={(e) => setTemperature(e.target.value as any)}>
+                <option value="caliente">Caliente</option>
+                <option value="frio">Frío</option>
               </Select>
             </div>
-          )}
+          ) : (
+            <>
+              {selected?.hasMilk && (
+                <div className="mt-2">
+                  <label>Leche</label>
+                  <Select value={milk} onChange={(e) => setMilk(e.target.value as MilkOption)}>
+                    <option value="normal">Normal</option>
+                    <option value="sin-lactosa">Sin lactosa</option>
+                    <option value="vegetal">Vegetal</option>
+                  </Select>
+                </div>
+              )}
 
-          {selected?.hasCaffeineOption && (
-            <div className="mt-2">
-              <label>Cafeína</label>
-              <Select value={caffeine} onChange={(e) => setCaffeine(e.target.value as CaffeineOption)}>
-                <option value="regular">Regular</option>
-                <option value="descafeinado">Descafeinado</option>
-              </Select>
-            </div>
-          )}
+              {selected?.hasCaffeineOption && (
+                <div className="mt-2">
+                  <label>Cafeína</label>
+                  <Select value={caffeine} onChange={(e) => setCaffeine(e.target.value as CaffeineOption)}>
+                    <option value="regular">Regular</option>
+                    <option value="descafeinado">Descafeinado</option>
+                  </Select>
+                </div>
+              )}
 
-          {selected?.canHaveIce && (
-            <div className="mt-2">
-              <label>
-                <Checkbox checked={ice} onChange={(e) => setIce(e.target.checked)} /> Con hielo
-              </label>
-            </div>
+              {selected?.canHaveIce && (
+                <div className="mt-2">
+                  <label>
+                    <Checkbox checked={ice} onChange={(e) => setIce(e.target.checked)} /> Con hielo
+                  </label>
+                </div>
+              )}
+            </>
           )}
 
           <div className="mt-2">

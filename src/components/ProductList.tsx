@@ -10,10 +10,12 @@ import { Select } from './atomic/Select'
 import { Input } from './atomic/Input'
 import { Checkbox } from './atomic/Checkbox'
 import { ProductForm } from './ProductForm'
-
+import { useToast } from '../state/toastContext'
+import { useCatalog } from '../state/catalogContext'
 export const ProductList: React.FC = () => {
   const { products, removeProduct } = useCatalog()
   const { addDraftItem } = useOrders()
+  const { showToast } = useToast()
   const [editingId, setEditingId] = useState<string | null>(null)
   const [q, setQ] = useState('')
   const [category, setCategory] = useState('')
@@ -23,6 +25,7 @@ export const ProductList: React.FC = () => {
   const [optMilk, setOptMilk] = useState('normal')
   const [optCaffeine, setOptCaffeine] = useState('regular')
   const [optIce, setOptIce] = useState(false)
+  const [optTemperature, setOptTemperature] = useState<'caliente' | 'frio'>('caliente')
 
   const categories = useMemo(() => Array.from(new Set(products.map((p) => p.category))), [products])
 
@@ -37,17 +40,22 @@ export const ProductList: React.FC = () => {
   }
 
   function confirmAdd(p: any) {
-    const it = {
+    const it: any = {
       id: uuid(),
       productId: p.id,
       name: p.name,
       quantity: optQty,
-      milk: p.hasMilk ? optMilk : undefined,
-      caffeine: p.hasCaffeineOption ? optCaffeine : undefined,
-      ice: p.canHaveIce ? optIce : undefined,
+    }
+    if (p.category === 'comida') {
+      it.temperature = optTemperature
+    } else {
+      if (p.hasMilk) it.milk = optMilk
+      if (p.hasCaffeineOption) it.caffeine = optCaffeine
+      if (p.canHaveIce) it.ice = optIce
     }
     addDraftItem(it)
     setOptionsOpenFor(null)
+    try { showToast && showToast('Añadido a la comanda') } catch(e) {}
   }
 
   return (
@@ -90,31 +98,43 @@ export const ProductList: React.FC = () => {
                     <Input type="number" value={optQty} min={1} onChange={(e) => setOptQty(Number(e.target.value) || 1)} />
                   </div>
 
-                  {p.hasMilk && (
+                  {p.category === 'comida' ? (
                     <div>
-                      <label className="block text-sm">Leche</label>
-                      <Select value={optMilk} onChange={(e) => setOptMilk(e.target.value)}>
-                        <option value="normal">Normal</option>
-                        <option value="sin-lactosa">Sin lactosa</option>
-                        <option value="vegetal">Vegetal</option>
+                      <label className="block text-sm">Temperatura</label>
+                      <Select value={optTemperature} onChange={(e) => setOptTemperature(e.target.value as any)}>
+                        <option value="caliente">Caliente</option>
+                        <option value="frio">Frío</option>
                       </Select>
                     </div>
-                  )}
+                  ) : (
+                    <>
+                      {p.hasMilk && (
+                        <div>
+                          <label className="block text-sm">Leche</label>
+                          <Select value={optMilk} onChange={(e) => setOptMilk(e.target.value)}>
+                            <option value="normal">Normal</option>
+                            <option value="sin-lactosa">Sin lactosa</option>
+                            <option value="vegetal">Vegetal</option>
+                          </Select>
+                        </div>
+                      )}
 
-                  {p.hasCaffeineOption && (
-                    <div>
-                      <label className="block text-sm">Cafeína</label>
-                      <Select value={optCaffeine} onChange={(e) => setOptCaffeine(e.target.value)}>
-                        <option value="regular">Regular</option>
-                        <option value="descafeinado">Descafeinado</option>
-                      </Select>
-                    </div>
-                  )}
+                      {p.hasCaffeineOption && (
+                        <div>
+                          <label className="block text-sm">Cafeína</label>
+                          <Select value={optCaffeine} onChange={(e) => setOptCaffeine(e.target.value)}>
+                            <option value="regular">Regular</option>
+                            <option value="descafeinado">Descafeinado</option>
+                          </Select>
+                        </div>
+                      )}
 
-                  {p.canHaveIce && (
-                    <div className="flex items-center">
-                      <Checkbox checked={optIce} onChange={(e) => setOptIce(e.target.checked)} /> <span className="ml-2">Con hielo</span>
-                    </div>
+                      {p.canHaveIce && (
+                        <div className="flex items-center">
+                          <Checkbox checked={optIce} onChange={(e) => setOptIce(e.target.checked)} /> <span className="ml-2">Con hielo</span>
+                        </div>
+                      )}
+                    </>
                   )}
 
                   <div className="flex gap-2 justify-end mt-2">
