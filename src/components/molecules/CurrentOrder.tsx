@@ -1,7 +1,58 @@
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useOrders } from '../../state/ordersContext'
 import { Button } from '../atomic/Button'
 import { generateOrderPdf } from '../../lib/pdf'
+
+const OrderItemRow: React.FC<{ it: any; onRemove: (id: string) => void; onUpdateQty: (id: string, qty: number) => void }> = ({ it, onRemove, onUpdateQty }) => {
+  const [localQty, setLocalQty] = useState<number>(it.quantity)
+  const timerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    // debounce updates when typing
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => {
+      onUpdateQty(it.id, Math.max(1, Math.trunc(localQty)))
+      timerRef.current = null
+    }, 500)
+    return () => { if (timerRef.current) window.clearTimeout(timerRef.current) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [localQty])
+
+  function changeBy(delta: number) {
+    const next = Math.max(1, localQty + delta)
+    setLocalQty(next)
+    // apply immediately for +/-
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current)
+      timerRef.current = null
+    }
+    onUpdateQty(it.id, next)
+  }
+
+  return (
+    <div className="p-3 bg-card border border-border rounded flex justify-between items-start">
+      <div>
+        <div className="font-semibold flex items-center gap-2">
+          <div className="inline-flex items-center border rounded overflow-hidden">
+            <button type="button" onClick={() => changeBy(-1)} className="px-2 py-1 bg-muted/10 hover:bg-muted/20">−</button>
+            <input aria-label={`Cantidad ${it.name}`} type="number" min={1} value={localQty} onChange={(e) => setLocalQty(Number(e.target.value) || 1)} className="w-16 text-center px-2 py-1 bg-input text-foreground text-sm" />
+            <button type="button" onClick={() => changeBy(1)} className="px-2 py-1 bg-muted/10 hover:bg-muted/20">+</button>
+          </div>
+          <span>{it.name}</span>
+        </div>
+        <div className="text-xs text-muted-foreground mt-1">
+          {it.milk && <div>Leche: {it.milk}</div>}
+          {it.caffeine && <div>Cafeína: {it.caffeine}</div>}
+          {it.ice && <div>Con hielo</div>}
+          {it.temperature && <div>Temperatura: {it.temperature}</div>}
+        </div>
+      </div>
+      <div>
+        <Button onClick={() => onRemove(it.id)} className="px-3 py-2 text-sm">Eliminar</Button>
+      </div>
+    </div>
+  )
+}
 
 const CurrentOrder: React.FC = () => {
   const { draftItems, removeDraftItem, addOrder, clearDraft, updateDraftItemQuantity } = useOrders()
@@ -28,23 +79,7 @@ const CurrentOrder: React.FC = () => {
       ) : (
         <div className="space-y-3">
           {draftItems.map((it) => (
-            <div key={it.id} className="p-3 bg-card border border-border rounded flex justify-between items-start">
-              <div>
-                <div className="font-semibold flex items-center gap-2">
-                  <input aria-label={`Cantidad ${it.name}`} type="number" min={1} value={it.quantity} onChange={(e) => updateDraftItemQuantity(it.id, Number(e.target.value) || 1)} className="w-16 px-2 py-1 rounded border bg-input text-foreground text-sm" />
-                  <span>{it.name}</span>
-                </div>
-                <div className="text-xs text-muted-foreground mt-1">
-                  {it.milk && <div>Leche: {it.milk}</div>}
-                  {it.caffeine && <div>Cafeína: {it.caffeine}</div>}
-                  {it.ice && <div>Con hielo</div>}
-                  {it.temperature && <div>Temperatura: {it.temperature}</div>}
-                </div>
-              </div>
-              <div>
-                <Button onClick={() => removeDraftItem(it.id)} className="px-3 py-2 text-sm">Eliminar</Button>
-              </div>
-            </div>
+            <OrderItemRow key={it.id} it={it} onRemove={removeDraftItem} onUpdateQty={updateDraftItemQuantity} />
           ))}
 
           <div className="flex gap-2">
