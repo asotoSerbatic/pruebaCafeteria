@@ -10,6 +10,7 @@ type OrdersValue = {
   draftItems: OrderItem[]
   addDraftItem: (it: OrderItem) => void
   removeDraftItem: (id: string) => void
+  updateDraftItemQuantity: (id: string, qty: number) => void
   clearDraft: () => void
 }
 
@@ -41,12 +42,16 @@ export const OrdersProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setDraftItems((s) => s.filter((it) => it.id !== id))
   }
 
+  function updateDraftItemQuantity(id: string, qty: number) {
+    setDraftItems((s) => s.map((it) => (it.id === id ? { ...it, quantity: Math.max(1, Math.trunc(qty)) } : it)))
+  }
+
   function clearDraft() {
     setDraftItems([])
   }
 
   return (
-    <OrdersContext.Provider value={{ orders, addOrder, removeOrder, draftItems, addDraftItem, removeDraftItem, clearDraft }}>
+    <OrdersContext.Provider value={{ orders, addOrder, removeOrder, draftItems, addDraftItem, removeDraftItem, updateDraftItemQuantity, clearDraft }}>
       {children}
     </OrdersContext.Provider>
   )

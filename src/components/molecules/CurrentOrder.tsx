@@ -4,7 +4,7 @@ import { Button } from '../atomic/Button'
 import { generateOrderPdf } from '../../lib/pdf'
 
 const CurrentOrder: React.FC = () => {
-  const { draftItems, removeDraftItem, addOrder, clearDraft } = useOrders()
+  const { draftItems, removeDraftItem, addOrder, clearDraft, updateDraftItemQuantity } = useOrders()
 
   function checkout(format: 'A4' | 'ticket' = 'A4') {
     if (draftItems.length === 0) return
@@ -30,7 +30,10 @@ const CurrentOrder: React.FC = () => {
           {draftItems.map((it) => (
             <div key={it.id} className="p-3 bg-card border border-border rounded flex justify-between items-start">
               <div>
-                <div className="font-semibold">{it.quantity}x {it.name}</div>
+                <div className="font-semibold flex items-center gap-2">
+                  <input aria-label={`Cantidad ${it.name}`} type="number" min={1} value={it.quantity} onChange={(e) => updateDraftItemQuantity(it.id, Number(e.target.value) || 1)} className="w-16 px-2 py-1 rounded border bg-input text-foreground text-sm" />
+                  <span>{it.name}</span>
+                </div>
                 <div className="text-xs text-muted-foreground mt-1">
                   {it.milk && <div>Leche: {it.milk}</div>}
                   {it.caffeine && <div>Cafeína: {it.caffeine}</div>}
