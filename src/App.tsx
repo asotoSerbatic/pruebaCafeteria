@@ -3,7 +3,6 @@ import './App.css'
 import { CatalogProvider } from './state/catalogContext'
 import { OrdersProvider } from './state/ordersContext'
 import Dashboard from './pages/Dashboard'
-import ThemeToggle from './components/ThemeToggle'
 import Header from './components/ui/Header'
 
 function App() {
@@ -26,9 +25,6 @@ function App() {
             <Dashboard />
           </main>
 
-          <div className="fixed bottom-4 right-4 z-50">
-            <ThemeToggle />
-          </div>
         </div>
       </OrdersProvider>
     </CatalogProvider>
