@@ -31,20 +31,20 @@ const OrderItemRow: React.FC<{ it: any; onRemove: (id: string) => void; onUpdate
 
   return (
     <div className="p-3 bg-card border border-border rounded flex justify-between items-start">
-      <div>
-        <div className="font-semibold flex items-center gap-2">
-          <div className="inline-flex items-center border rounded overflow-hidden">
-            <button type="button" onClick={() => changeBy(-1)} className="px-2 py-1 bg-muted/10 hover:bg-muted/20">−</button>
-            <input aria-label={`Cantidad ${it.name}`} type="number" min={1} value={localQty} onChange={(e) => setLocalQty(Number(e.target.value) || 1)} className="w-16 text-center px-2 py-1 bg-input text-foreground text-sm" />
-            <button type="button" onClick={() => changeBy(1)} className="px-2 py-1 bg-muted/10 hover:bg-muted/20">+</button>
-          </div>
-          <span>{it.name}</span>
+      <div className="flex items-start gap-4 w-full">
+        <div className="flex-none inline-flex items-center border rounded overflow-hidden">
+          <button type="button" onClick={() => changeBy(-1)} className="px-2 py-1 bg-muted/10 hover:bg-muted/20">−</button>
+          <input aria-label={`Cantidad ${it.name}`} type="number" min={1} value={localQty} onChange={(e) => setLocalQty(Number(e.target.value) || 1)} className="w-12 text-center px-2 py-1 bg-input text-foreground text-sm" />
+          <button type="button" onClick={() => changeBy(1)} className="px-2 py-1 bg-muted/10 hover:bg-muted/20">+</button>
         </div>
-        <div className="text-xs text-muted-foreground mt-1">
-          {it.milk && <div>Leche: {it.milk}</div>}
-          {it.caffeine && <div>Cafeína: {it.caffeine}</div>}
-          {it.ice && <div>Con hielo</div>}
-          {it.temperature && <div>Temperatura: {it.temperature}</div>}
+        <div className="flex-1 min-w-0">
+          <div className="font-semibold truncate">{it.name}</div>
+          <div className="text-xs text-muted-foreground mt-1">
+            {it.milk && <div>Leche: {it.milk}</div>}
+            {it.caffeine && <div>Cafeína: {it.caffeine}</div>}
+            {it.ice && <div>Con hielo</div>}
+            {it.temperature && <div>Temperatura: {it.temperature}</div>}
+          </div>
         </div>
       </div>
       <div>
