@@ -5,6 +5,10 @@ import Card from './ui/Card'
 import { Button } from './atomic/Button'
 import { useOrders } from '../state/ordersContext'
 import { v4 as uuid } from 'uuid'
+import Modal from './ui/Modal'
+import { Select } from './atomic/Select'
+import { Input } from './atomic/Input'
+import { Checkbox } from './atomic/Checkbox'
 
 export const ProductList: React.FC = () => {
   const { products, removeProduct } = useCatalog()
@@ -13,21 +17,36 @@ export const ProductList: React.FC = () => {
   const [q, setQ] = useState('')
   const [category, setCategory] = useState('')
 
+  const [optionsOpenFor, setOptionsOpenFor] = useState<string | null>(null)
+  const [optQty, setOptQty] = useState(1)
+  const [optMilk, setOptMilk] = useState('normal')
+  const [optCaffeine, setOptCaffeine] = useState('regular')
+  const [optIce, setOptIce] = useState(false)
+
   const categories = useMemo(() => Array.from(new Set(products.map((p) => p.category))), [products])
 
   const filtered = useMemo(() => products.filter((p) => p.name.toLowerCase().includes(q.toLowerCase()) && (category ? p.category === category : true)), [products, q, category])
 
-  function handleAdd(p: any) {
+  function openOptions(p: any) {
+    setOptionsOpenFor(p.id)
+    setOptQty(1)
+    setOptMilk('normal')
+    setOptCaffeine('regular')
+    setOptIce(false)
+  }
+
+  function confirmAdd(p: any) {
     const it = {
       id: uuid(),
       productId: p.id,
       name: p.name,
-      quantity: 1,
-      milk: p.hasMilk ? 'normal' : undefined,
-      caffeine: p.hasCaffeineOption ? 'regular' : undefined,
-      ice: false,
+      quantity: optQty,
+      milk: p.hasMilk ? optMilk : undefined,
+      caffeine: p.hasCaffeineOption ? optCaffeine : undefined,
+      ice: p.canHaveIce ? optIce : undefined,
     }
     addDraftItem(it)
+    setOptionsOpenFor(null)
   }
 
   return (
@@ -54,12 +73,57 @@ export const ProductList: React.FC = () => {
             </div>
 
             <div className="mt-4 flex justify-between items-center">
-              <Button onClick={() => handleAdd(p)} className="bg-accent text-accent-foreground hover:bg-accent/90 accent-glow">Añadir</Button>
+              <Button onClick={() => openOptions(p)} className="bg-accent text-accent-foreground hover:bg-accent/90 accent-glow">Añadir</Button>
               <div className="flex gap-2">
                 <button onClick={() => setEditingId(p.id)} className="text-sm px-2 py-1 rounded-md hover:bg-muted/10">Editar</button>
                 <button onClick={() => removeProduct(p.id)} className="text-sm px-2 py-1 rounded-md text-destructive hover:bg-destructive/10">Eliminar</button>
               </div>
             </div>
+
+            {optionsOpenFor === p.id && (
+              <Modal open={true} onClose={() => setOptionsOpenFor(null)}>
+                <h3 className="text-lg font-semibold mb-2">Opciones — {p.name}</h3>
+                <div className="grid gap-3">
+                  <div>
+                    <label className="block text-sm">Cantidad</label>
+                    <Input type="number" value={optQty} min={1} onChange={(e) => setOptQty(Number(e.target.value) || 1)} />
+                  </div>
+
+                  {p.hasMilk && (
+                    <div>
+                      <label className="block text-sm">Leche</label>
+                      <Select value={optMilk} onChange={(e) => setOptMilk(e.target.value)}>
+                        <option value="normal">Normal</option>
+                        <option value="sin-lactosa">Sin lactosa</option>
+                        <option value="vegetal">Vegetal</option>
+                      </Select>
+                    </div>
+                  )}
+
+                  {p.hasCaffeineOption && (
+                    <div>
+                      <label className="block text-sm">Cafeína</label>
+                      <Select value={optCaffeine} onChange={(e) => setOptCaffeine(e.target.value)}>
+                        <option value="regular">Regular</option>
+                        <option value="descafeinado">Descafeinado</option>
+                      </Select>
+                    </div>
+                  )}
+
+                  {p.canHaveIce && (
+                    <div className="flex items-center">
+                      <Checkbox checked={optIce} onChange={(e) => setOptIce(e.target.checked)} /> <span className="ml-2">Con hielo</span>
+                    </div>
+                  )}
+
+                  <div className="flex gap-2 justify-end mt-2">
+                    <Button onClick={() => setOptionsOpenFor(null)} className="bg-muted/10 text-muted-foreground">Cancelar</Button>
+                    <Button onClick={() => confirmAdd(p)} className="bg-accent text-accent-foreground">Añadir a comanda</Button>
+                  </div>
+                </div>
+              </Modal>
+            )}
+
           </Card>
         ))}
       </div>
