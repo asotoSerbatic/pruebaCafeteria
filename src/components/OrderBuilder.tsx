@@ -11,13 +11,12 @@ import { useOrders } from '../state/ordersContext'
 
 export const OrderBuilder: React.FC = () => {
   const { products } = useCatalog()
-  const { addOrder } = useOrders()
+  const { addOrder, draftItems, addDraftItem, removeDraftItem, clearDraft } = useOrders()
   const [selectedProductId, setSelectedProductId] = useState<string | ''>('')
   const [qty, setQty] = useState(1)
   const [milk, setMilk] = useState<MilkOption>('normal')
   const [caffeine, setCaffeine] = useState<CaffeineOption>('regular')
   const [ice, setIce] = useState(false)
-  const [items, setItems] = useState<OrderItem[]>([])
 
   const selected = useMemo(() => products.find((p) => p.id === selectedProductId), [products, selectedProductId])
 
@@ -32,15 +31,15 @@ export const OrderBuilder: React.FC = () => {
       caffeine: selected.hasCaffeineOption ? caffeine : undefined,
       ice: selected.canHaveIce ? ice : undefined,
     }
-    setItems((s) => [it, ...s])
+    addDraftItem(it)
   }
 
   function removeItem(id: string) {
-    setItems((s) => s.filter((it) => it.id !== id))
+    removeDraftItem(id)
   }
 
   function checkout(format: 'A4' | 'ticket' = 'A4') {
-    const order = addOrder({ items })
+    const order = addOrder({ items: draftItems })
     const blob = generateOrderPdf(order, format)
     // Guardar descarga solo si la API existe (no disponible en jsdom tests)
     if (typeof URL !== 'undefined' && typeof (URL as any).createObjectURL === 'function') {
@@ -51,7 +50,7 @@ export const OrderBuilder: React.FC = () => {
       a.click()
       URL.revokeObjectURL(url)
     }
-    setItems([])
+    clearDraft()
   }
 
   return (
@@ -109,7 +108,7 @@ export const OrderBuilder: React.FC = () => {
         <div>
           <h3>Items</h3>
           <ul className="space-y-2">
-            {items.map((it) => (
+            {draftItems.map((it) => (
               <li key={it.id} className="p-2 border rounded flex justify-between">
                 <div>
                   <div className="font-semibold">{it.quantity}x {it.name}</div>
@@ -123,8 +122,8 @@ export const OrderBuilder: React.FC = () => {
           </ul>
 
           <div className="mt-4 flex gap-2">
-            <Button onClick={() => checkout('A4')} disabled={items.length === 0}>Generar PDF A4</Button>
-            <Button onClick={() => checkout('ticket')} disabled={items.length === 0}>Generar PDF ticket</Button>
+            <Button onClick={() => checkout('A4')} disabled={draftItems.length === 0}>Generar PDF A4</Button>
+            <Button onClick={() => checkout('ticket')} disabled={draftItems.length === 0}>Generar PDF ticket</Button>
           </div>
         </div>
       </div>

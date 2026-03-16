@@ -1,17 +1,23 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
-import type { Order } from '../types'
+import type { Order, OrderItem } from '../types'
 import { loadOrders, saveOrders } from '../lib/storage'
 import { v4 as uuid } from 'uuid'
 
 type OrdersValue = {
   orders: Order[]
   addOrder: (o: Omit<Order, 'id' | 'createdAt'>) => Order
+  removeOrder: (id: string) => void
+  draftItems: OrderItem[]
+  addDraftItem: (it: OrderItem) => void
+  removeDraftItem: (id: string) => void
+  clearDraft: () => void
 }
 
 const OrdersContext = createContext<OrdersValue | undefined>(undefined)
 
 export const OrdersProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [orders, setOrders] = useState<Order[]>(() => loadOrders())
+  const [draftItems, setDraftItems] = useState<OrderItem[]>([])
 
   useEffect(() => {
     saveOrders(orders)
@@ -27,7 +33,23 @@ export const OrdersProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setOrders((s) => s.filter((o) => o.id !== id))
   }
 
-  return <OrdersContext.Provider value={{ orders, addOrder, removeOrder }}>{children}</OrdersContext.Provider>
+  function addDraftItem(it: OrderItem) {
+    setDraftItems((s) => [it, ...s])
+  }
+
+  function removeDraftItem(id: string) {
+    setDraftItems((s) => s.filter((it) => it.id !== id))
+  }
+
+  function clearDraft() {
+    setDraftItems([])
+  }
+
+  return (
+    <OrdersContext.Provider value={{ orders, addOrder, removeOrder, draftItems, addDraftItem, removeDraftItem, clearDraft }}>
+      {children}
+    </OrdersContext.Provider>
+  )
 }
 
 export function useOrders() {
