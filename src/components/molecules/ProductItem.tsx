@@ -1,6 +1,8 @@
 import React from 'react'
 import { Product } from '../../types'
 import Badge from '../ui/Badge'
+import IconButton from '../atomic/IconButton'
+import { Edit3, Trash2 } from 'lucide-react'
 
 const ProductItem: React.FC<{
   product: Product
@@ -17,8 +19,12 @@ const ProductItem: React.FC<{
         {product.canHaveIce && <Badge className="ml-2">Hielo</Badge>}
       </td>
       <td className="px-3 py-3 text-right">
-        <button onClick={() => onEdit(product.id)} className="mr-2 text-sm px-2 py-1 rounded-md hover:bg-muted/10">Editar</button>
-        <button onClick={() => onDelete(product.id)} className="text-sm px-2 py-1 rounded-md text-destructive hover:bg-destructive/10">Eliminar</button>
+        <IconButton title="Editar" onClick={() => onEdit(product.id)}>
+          <Edit3 className="w-4 h-4" />
+        </IconButton>
+        <IconButton title="Eliminar" onClick={() => onDelete(product.id)}>
+          <Trash2 className="w-4 h-4 text-destructive" />
+        </IconButton>
       </td>
     </tr>
   )

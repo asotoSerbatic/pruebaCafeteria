@@ -1,7 +1,8 @@
 import React from 'react'
 import { useOrders } from '../../state/ordersContext'
 import { generateOrderPdf } from '../../lib/pdf'
-import { Button } from '../atomic/Button'
+import IconButton from '../atomic/IconButton'
+import { Download, Trash2 } from 'lucide-react'
 
 export const OrdersList: React.FC = () => {
   const { orders, removeOrder } = useOrders()
@@ -19,19 +20,23 @@ export const OrdersList: React.FC = () => {
   }
 
   return (
-    <div className="p-2 border rounded">
+    <div className="p-2">
       <h3 className="font-semibold">Historial de comandas</h3>
       <ul className="space-y-2 mt-2">
         {orders.map((o) => (
-          <li key={o.id} className="p-2 border rounded">
+          <li key={o.id} className="p-3 bg-card border border-border rounded">
             <div className="flex justify-between items-start">
               <div>
                 <div className="text-sm font-medium">Comanda {o.id}</div>
                 <div className="text-xs text-muted">{new Date(o.createdAt).toLocaleString()}</div>
               </div>
               <div className="flex gap-2">
-                <Button onClick={() => download(o.id)}>Descargar</Button>
-                <Button onClick={() => { if (confirm('Eliminar comanda?')) removeOrder(o.id) }}>Eliminar</Button>
+                <IconButton title="Descargar comanda" onClick={() => download(o.id)}>
+                  <Download className="w-4 h-4" />
+                </IconButton>
+                <IconButton title="Eliminar comanda" onClick={() => { if (confirm('Eliminar comanda?')) removeOrder(o.id) }}>
+                  <Trash2 className="w-4 h-4 text-destructive" />
+                </IconButton>
               </div>
             </div>
             <ul className="mt-2 text-sm">

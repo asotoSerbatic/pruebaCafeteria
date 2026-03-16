@@ -19,17 +19,10 @@ export const CatalogPage: React.FC = () => {
           </Card>
         </div>
 
-        <div className="lg:col-span-1 lg:col-start-2">
+        <div className="lg:col-span-2">
           <Card>
             <h2 className="font-semibold text-sm mb-2 uppercase">Catálogo de productos</h2>
             <ProductList />
-          </Card>
-        </div>
-
-        <div>
-          <Card>
-            <h2 className="font-semibold text-sm mb-2 uppercase">Panel</h2>
-            <p className="text-sm text-muted-foreground">Historial breve y accesos rápidos</p>
           </Card>
         </div>
       </div>

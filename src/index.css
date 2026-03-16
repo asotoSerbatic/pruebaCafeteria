@@ -6,20 +6,21 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-    --background: #ffffff;
+    /* Light / fallback palette (kept neutral) */
+    --background: #f8fafc;
     --foreground: #0f172a;
-    --card: #f8fafc;
+    --card: #ffffff;
     --card-foreground: #0f172a;
     --popover: #ffffff;
     --popover-foreground: #0f172a;
-    --primary: #374151; /* slate-700 */
+    --primary: #374151;
     --primary-foreground: #ffffff;
     --secondary: #e6e8eb;
     --secondary-foreground: #0f172a;
     --muted: #f1f5f9;
     --muted-foreground: #475569;
-    --accent: #6b7280; /* gray-500 */
-    --accent-foreground: #ffffff;
+    --accent: #06b6d4; /* teal fallback */
+    --accent-foreground: #061018;
     --destructive: #ef4444;
     --border: #e6e8eb;
     --input: #ffffff;
@@ -41,37 +42,38 @@
 }
 
 .dark {
-    --background: #0b1220;
+    /* Dark glass palette inspired by the provided mock */
+    --background: #0b0f12;
     --foreground: #e6eef8;
-    --card: #0f1724;
+    --card: rgba(18,22,26,0.6);
     --card-foreground: #e6eef8;
-    --popover: #0f1724;
+    --popover: rgba(12,15,18,0.7);
     --popover-foreground: #e6eef8;
-    --primary: #d1d5db;
-    --primary-foreground: #0b1220;
-    --secondary: #1f2937;
+    --primary: #0f1724;
+    --primary-foreground: #e6eef8;
+    --secondary: #111827;
     --secondary-foreground: #e6eef8;
-    --muted: #0b1220;
+    --muted: rgba(10,13,16,0.7);
     --muted-foreground: #9aa4b2;
-    --accent: #9ca3af;
-    --accent-foreground: #0b1220;
-    --destructive: #f87171;
-    --border: rgba(255,255,255,0.06);
-    --input: rgba(255,255,255,0.04);
-    --ring: #4f46e5;
+    --accent: #17c6c0; /* teal accent */
+    --accent-foreground: #072022;
+    --destructive: #ff6b6b;
+    --border: rgba(255,255,255,0.04);
+    --input: rgba(255,255,255,0.03);
+    --ring: rgba(23,198,192,0.18);
     --chart-1: #334155;
     --chart-2: #475569;
     --chart-3: #64748b;
     --chart-4: #9aa4b2;
     --chart-5: #cbd5e1;
-    --sidebar: #0f1724;
+    --sidebar: rgba(14,18,22,0.7);
     --sidebar-foreground: #e6eef8;
-    --sidebar-primary: #0b1220;
+    --sidebar-primary: rgba(50,55,60,0.6);
     --sidebar-primary-foreground: #e6eef8;
-    --sidebar-accent: #9ca3af;
+    --sidebar-accent: #17c6c0;
     --sidebar-accent-foreground: #e6eef8;
-    --sidebar-border: rgba(255,255,255,0.06);
-    --sidebar-ring: #4f46e5;
+    --sidebar-border: rgba(255,255,255,0.04);
+    --sidebar-ring: rgba(23,198,192,0.18);
 }
 
 @theme inline {
