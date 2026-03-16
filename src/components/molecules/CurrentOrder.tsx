@@ -45,10 +45,11 @@ const OrderItemRow: React.FC<{ it: any; onRemove: (id: string) => void; onUpdate
             {it.ice && <div>Con hielo</div>}
             {it.temperature && <div>Temperatura: {it.temperature}</div>}
           </div>
+
+          <div className="mt-3 flex justify-end">
+            <Button onClick={() => onRemove(it.id)} className="px-3 py-2 text-sm">Eliminar</Button>
+          </div>
         </div>
-      </div>
-      <div>
-        <Button onClick={() => onRemove(it.id)} className="px-3 py-2 text-sm">Eliminar</Button>
       </div>
     </div>
   )
