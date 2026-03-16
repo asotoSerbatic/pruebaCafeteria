@@ -8,7 +8,10 @@ export const Button: React.FC<Props> = ({ className, children, disabled, type, .
   const ghost = 'bg-transparent text-foreground hover:bg-muted/10'
   const state = disabled ? 'opacity-60 cursor-not-allowed' : ''
 
-  const classes = [base, disabled ? ghost : primary, state, className].filter(Boolean).join(' ')
+  const hasCustomBg = typeof className === 'string' && /(^|\s)bg-[^\s]+/.test(className)
+  const appliedVariant = disabled ? ghost : hasCustomBg ? '' : primary
+
+  const classes = [base, appliedVariant, state, className].filter(Boolean).join(' ')
 
   return (
     <button type={type ?? 'button'} {...props} disabled={disabled} className={classes}>
