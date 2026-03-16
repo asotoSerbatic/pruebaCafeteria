@@ -9,6 +9,7 @@ import Modal from './ui/Modal'
 import { Select } from './atomic/Select'
 import { Input } from './atomic/Input'
 import { Checkbox } from './atomic/Checkbox'
+import { ProductForm } from './ProductForm'
 
 export const ProductList: React.FC = () => {
   const { products, removeProduct } = useCatalog()
@@ -123,6 +124,18 @@ export const ProductList: React.FC = () => {
                 </div>
               </Modal>
             )}
+
+            {/* edit product modal */}
+            {editingId === p.id && (() => {
+              const prod = products.find(x => x.id === editingId)
+              if (!prod) return null
+              return (
+                <Modal open={true} onClose={() => setEditingId(null)}>
+                  <h3 className="text-lg font-semibold mb-2">Editar producto — {prod.name}</h3>
+                  <ProductForm existing={prod} onDone={() => setEditingId(null)} />
+                </Modal>
+              )
+            })()}
 
           </Card>
         ))}
