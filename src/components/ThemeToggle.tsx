@@ -1,15 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Sun, Moon, Check } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
 
 const ThemeToggle: React.FC = () => {
   const { theme, setTheme, clearPreference, isAuto } = useTheme()
   const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement | null>(null)
+  const wrapperRef = useRef<HTMLDivElement | null>(null)
+  const buttonRef = useRef<HTMLButtonElement | null>(null)
+  const menuRef = useRef<HTMLDivElement | null>(null)
+  const [coords, setCoords] = useState<{ top: number; left: number; width: number; height: number } | null>(null)
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+      const target = e.target as Node
+      if (
+        wrapperRef.current && wrapperRef.current.contains(target)
+      ) {
+        return
+      }
+      if (menuRef.current && menuRef.current.contains(target)) return
+      setOpen(false)
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
@@ -21,6 +32,28 @@ const ThemeToggle: React.FC = () => {
       document.removeEventListener('keydown', onKey)
     }
   }, [])
+
+  useEffect(() => {
+    if (open && buttonRef.current) {
+      const r = buttonRef.current.getBoundingClientRect()
+      setCoords({ top: r.bottom, left: r.right, width: r.width, height: r.height })
+    }
+  }, [open])
+
+  useEffect(() => {
+    const onResize = () => {
+      if (open && buttonRef.current) {
+        const r = buttonRef.current.getBoundingClientRect()
+        setCoords({ top: r.bottom, left: r.right, width: r.width, height: r.height })
+      }
+    }
+    window.addEventListener('resize', onResize)
+    window.addEventListener('scroll', onResize)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('scroll', onResize)
+    }
+  }, [open])
 
   const currentLabel = isAuto ? 'Automático' : theme === 'dark' ? 'Oscuro' : 'Claro'
 
@@ -38,8 +71,9 @@ const ThemeToggle: React.FC = () => {
   }
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={wrapperRef} className="relative">
       <button
+        ref={buttonRef}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Tema: ${currentLabel}`}
@@ -51,8 +85,12 @@ const ThemeToggle: React.FC = () => {
         <span className="ml-2 text-sm hidden md:inline">{currentLabel}</span>
       </button>
 
-      {open && (
-        <div className="absolute right-0 mb-12 w-40 bg-popover text-popover-foreground rounded-md shadow-md border border-border overflow-hidden z-50">
+      {open && coords && createPortal(
+        <div
+          ref={menuRef}
+          style={{ position: 'fixed', top: coords.top + 8, left: coords.left - 160, width: 160 }}
+          className="bg-popover text-popover-foreground rounded-md shadow-2xl border border-border overflow-hidden"
+        >
           <button
             className="w-full text-left px-3 py-2 hover:bg-muted/20 flex items-center justify-between"
             onClick={selectAuto}
@@ -87,7 +125,8 @@ const ThemeToggle: React.FC = () => {
             </span>
             {theme === 'dark' && !isAuto && <Check className="w-4 h-4" />}
           </button>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )
