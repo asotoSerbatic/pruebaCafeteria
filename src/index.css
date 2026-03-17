@@ -138,13 +138,13 @@
 
   /* Modal card (less transparent for readability) */
   .modal-card {
-    /* Strong opaque card to fully obscure the page behind it */
-    background-color: #071018; /* solid dark */
-    color: var(--foreground);
-    border: 1px solid rgba(255,255,255,0.04);
+    /* Use theme-aware card colors so modal matches active theme */
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
     border-radius: 0.5rem;
     padding: 1.25rem; /* 20px */
-    box-shadow: 0 30px 60px rgba(2,6,23,0.8);
+    box-shadow: 0 30px 60px rgba(2,6,23,0.12);
     -webkit-backdrop-filter: none;
   }
 
@@ -152,8 +152,8 @@
   .modal-card input,
   .modal-card select,
   .modal-card textarea {
-    background-color: rgba(255,255,255,0.03) !important;
-    border: 1px solid rgba(255,255,255,0.04) !important;
+    background-color: var(--input) !important;
+    border: 1px solid var(--border) !important;
     color: var(--card-foreground) !important;
   }
 

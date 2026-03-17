@@ -45,7 +45,7 @@ const ProductList: React.FC = () => {
       name: p.name,
       quantity: optQty,
     }
-    if (p.category === 'comida') {
+    if (p.category === 'comida' && p.canHaveTemperature) {
       it.temperature = optTemperature
     } else {
       if (p.hasMilk) it.milk = optMilk
@@ -58,7 +58,7 @@ const ProductList: React.FC = () => {
   }
 
   return (
-    <Card className="space-y-4" id="catalog">
+    <div className="space-y-4" id="catalog">
       <div className="flex gap-2 items-center">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar productos..." className="w-full rounded-md px-3 py-2 bg-input text-foreground" />
         <select value={category} onChange={(e) => setCategory(e.target.value)} className="rounded-md px-2 py-2 bg-input text-foreground">
@@ -69,7 +69,7 @@ const ProductList: React.FC = () => {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((p) => (
-          <Card key={p.id} className="glass-card flex flex-col justify-between product-card">
+          <div key={p.id} className="bg-card text-card-foreground rounded-lg p-4" role="article">
             <div>
               <div className="text-sm text-muted-foreground">{p.category}</div>
               <div className="text-lg font-semibold">{p.name}</div>
@@ -81,7 +81,7 @@ const ProductList: React.FC = () => {
             </div>
 
             <div className="mt-4 flex justify-between items-center">
-              <Button onClick={() => openOptions(p)} className="bg-accent text-accent-foreground hover:bg-accent/90 accent-glow">Añadir</Button>
+              <Button onClick={() => openOptions(p)} className="bg-accent text-accent-foreground hover:bg-accent/90">Añadir</Button>
               <div className="flex gap-2">
                 <button onClick={() => setEditingId(p.id)} className="text-sm px-2 py-1 rounded-md hover:bg-muted/10">Editar</button>
                 <button onClick={() => removeProduct(p.id)} className="text-sm px-2 py-1 rounded-md text-destructive hover:bg-destructive/10">Eliminar</button>
@@ -156,10 +156,10 @@ const ProductList: React.FC = () => {
               )
             })()}
 
-          </Card>
+          </div>
         ))}
       </div>
-    </Card>
+    </div>
   )
 }
 

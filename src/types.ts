@@ -8,6 +8,8 @@ export type Product = {
   hasMilk?: boolean        // show milk choice (normal/vegetal/sin lactosa)
   hasCaffeineOption?: boolean // show decaf/regular selection
   canHaveIce?: boolean     // allow ice option
+  // For comida items: whether the product can be ordered with a temperature preference
+  canHaveTemperature?: boolean
 }
 
 // Order types

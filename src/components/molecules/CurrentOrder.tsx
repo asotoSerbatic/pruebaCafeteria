@@ -9,6 +9,12 @@ const OrderItemRow: React.FC<{ it: any; onRemove: (id: string) => void; onUpdate
   const [confirmOpen, setConfirmOpen] = useState(false)
   const timerRef = useRef<number | null>(null)
 
+  // Sync localQty when the incoming prop changes (e.g., merged quantity updates)
+  useEffect(() => {
+    setLocalQty(it.quantity)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [it.quantity])
+
   useEffect(() => {
     // debounce updates when typing
     if (timerRef.current) window.clearTimeout(timerRef.current)

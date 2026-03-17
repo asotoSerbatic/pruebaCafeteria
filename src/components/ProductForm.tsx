@@ -17,6 +17,7 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
   const [hasMilk, setHasMilk] = useState(!!existing?.hasMilk)
   const [hasCaffeineOption, setHasCaffeineOption] = useState(!!existing?.hasCaffeineOption)
   const [canHaveIce, setCanHaveIce] = useState(!!existing?.canHaveIce)
+  const [canHaveTemperature, setCanHaveTemperature] = useState(!!existing?.canHaveTemperature)
 
   useEffect(() => {
     if (existing) {
@@ -25,6 +26,7 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
       setHasMilk(!!existing.hasMilk)
       setHasCaffeineOption(!!existing.hasCaffeineOption)
       setCanHaveIce(!!existing.canHaveIce)
+      setCanHaveTemperature(!!existing.canHaveTemperature)
     }
   }, [existing])
 
@@ -36,6 +38,7 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
       hasMilk,
       hasCaffeineOption,
       canHaveIce,
+      canHaveTemperature,
     }
     if (existing) {
       updateProduct(existing.id, payload)
@@ -47,6 +50,7 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
       setHasMilk(false)
       setHasCaffeineOption(false)
       setCanHaveIce(false)
+      setCanHaveTemperature(false)
     }
     onDone?.()
   }
@@ -74,18 +78,27 @@ export const ProductForm: React.FC<Props> = ({ existing, onDone }) => {
       </div>
 
       <div className="flex gap-6 items-start">
-        <label title="¿Esta bebida puede llevar opción de tipo de leche?" className="flex flex-col items-center text-sm">
-          <Checkbox checked={hasMilk} onChange={(e) => setHasMilk(e.target.checked)} />
-          <span className="mt-2 text-sm text-center">Tiene opción<br/>leche</span>
-        </label>
-        <label title="¿Esta bebida puede elegirse descafeinada?" className="flex flex-col items-center text-sm">
-          <Checkbox checked={hasCaffeineOption} onChange={(e) => setHasCaffeineOption(e.target.checked)} />
-          <span className="mt-2 text-sm text-center">Opción<br/>cafeína</span>
-        </label>
-        <label title="¿Puede pedirse con hielo?" className="flex flex-col items-center text-sm">
-          <Checkbox checked={canHaveIce} onChange={(e) => setCanHaveIce(e.target.checked)} />
-          <span className="mt-2 text-sm text-center">Permite<br/>hielo</span>
-        </label>
+        {category === 'bebida' ? (
+          <>
+            <label title="¿Esta bebida puede llevar opción de tipo de leche?" className="flex flex-col items-center text-sm">
+              <Checkbox checked={hasMilk} onChange={(e) => setHasMilk(e.target.checked)} />
+              <span className="mt-2 text-sm text-center">Tiene opción<br/>leche</span>
+            </label>
+            <label title="¿Esta bebida puede elegirse descafeinada?" className="flex flex-col items-center text-sm">
+              <Checkbox checked={hasCaffeineOption} onChange={(e) => setHasCaffeineOption(e.target.checked)} />
+              <span className="mt-2 text-sm text-center">Opción<br/>cafeína</span>
+            </label>
+            <label title="¿Puede pedirse con hielo?" className="flex flex-col items-center text-sm">
+              <Checkbox checked={canHaveIce} onChange={(e) => setCanHaveIce(e.target.checked)} />
+              <span className="mt-2 text-sm text-center">Permite<br/>hielo</span>
+            </label>
+          </>
+        ) : (
+          <label title="¿Permite seleccionar temperatura al pedir este producto?" className="flex flex-col items-center text-sm">
+            <Checkbox checked={canHaveTemperature} onChange={(e) => setCanHaveTemperature(e.target.checked)} />
+            <span className="mt-2 text-sm text-center">Permite<br/>temperatura</span>
+          </label>
+        )}
       </div>
 
       <div className="flex gap-2">

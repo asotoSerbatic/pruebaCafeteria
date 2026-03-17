@@ -35,7 +35,24 @@ export const OrdersProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }
 
   function addDraftItem(it: OrderItem) {
-    setDraftItems((s) => [it, ...s])
+    setDraftItems((s) => {
+      // Create a normalized options key to reliably compare items
+      const optionsKey = (item: OrderItem) => {
+        const milk = item.milk ?? ''
+        const caffeine = item.caffeine ?? ''
+        const ice = item.ice ? '1' : '0'
+        const temperature = item.temperature ?? ''
+        return `${milk}|${caffeine}|${ice}|${temperature}`
+      }
+
+      const existingIndex = s.findIndex((existing) => existing.productId === it.productId && optionsKey(existing) === optionsKey(it))
+
+      if (existingIndex >= 0) {
+        return s.map((item, idx) => idx === existingIndex ? { ...item, quantity: item.quantity + it.quantity } : item)
+      }
+
+      return [it, ...s]
+    })
   }
 
   function removeDraftItem(id: string) {
